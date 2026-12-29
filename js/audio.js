@@ -18,10 +18,10 @@ const Snd = {
         this.master.gain.value = this.muted ? 0 : AU.master;
         this.master.connect(c.destination);
         this.bgmG = c.createGain();
-        this.bgmG.gain.value = AU.bgm;
+        this.bgmG.gain.value = AU.bgm * root.bgm;
         this.bgmG.connect(this.master);
         this.sfxG = c.createGain();
-        this.sfxG.gain.value = AU.sfx;
+        this.sfxG.gain.value = AU.sfx * root.sfx;
         this.sfxG.connect(this.master);
         const len = c.sampleRate;
         const buf = c.createBuffer(1, len, c.sampleRate);
@@ -42,7 +42,11 @@ const Snd = {
   },
   setDuck(d) {
     this.duck = d;
-    if (this.bgmG) this.bgmG.gain.value = AU.bgm * (d ? AU.duck : 1);
+    if (this.bgmG) this.bgmG.gain.value = AU.bgm * root.bgm * (d ? AU.duck : 1);
+  },
+  applyVolume() {
+    this.setDuck(this.duck);
+    if (this.sfxG) this.sfxG.gain.value = AU.sfx * root.sfx;
   },
   music(race, c) {
     this.race = race;

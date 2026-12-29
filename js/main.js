@@ -104,7 +104,6 @@ function buildUI() {
     skinList.appendChild(b);
   }
   setBtn($('tapStart'), 'save', '세이브');
-  setBtn($('fsBtn'), 'fullscreen', '전체화면');
   setBtn($('quickBtn'), 'bolt', '재경기 시작');
   setBtn($('rivalGo'), 'play', '출발');
   setBtn($('rivalBack'), 'back', '뒤로');
@@ -152,8 +151,6 @@ function buildUI() {
     $('chalBanner').style.display = '';
     setBtn($('quickBtn'), 'bolt', '재경기 받아들이기');
   }
-  if (fsSupported) $('fsBtn').addEventListener('click', toggleFullscreen);
-  else $('fsBtn').style.display = 'none';
   const toggleSound = () => {
     Snd.unlock();
     Snd.setMuted(!Snd.muted);

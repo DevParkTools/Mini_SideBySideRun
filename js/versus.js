@@ -124,4 +124,3 @@ Versus.setup({
 });
 Versus.button('vsRun', '⚔️ 친구랑 달리기', $('quickBtn'));
 Versus.rotateTitle($('title'));
-Versus.rotateButton('ghost', $('pRestartBtn'));

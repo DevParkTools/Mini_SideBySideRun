@@ -89,7 +89,7 @@ const SaveSys = {
       try {
         const o = JSON.parse(raw);
         if (o && o.v === CONFIG.version && Array.isArray(o.slots)) {
-          root = { v: CONFIG.version, slots: [null, null, null], last: int(o.last, 0, 2, 0), muted: o.muted === true };
+          root = { v: CONFIG.version, slots: [null, null, null], last: int(o.last, 0, 2, 0), muted: o.muted === true, bgm: num(o.bgm, 0, 1, 1), sfx: num(o.sfx, 0, 1, 1), move: int(o.move, 0, 1, 0), swipe: num(o.swipe, 0.5, 2, 1), vib: o.vib !== false };
           for (let i = 0; i < SAVE.slots; i++) root.slots[i] = validateSlot(o.slots[i]);
         }
       } catch (e) {
@@ -97,7 +97,7 @@ const SaveSys = {
       }
     }
     if (!root) {
-      root = { v: CONFIG.version, slots: [null, null, null], last: 0, muted: false };
+      root = { v: CONFIG.version, slots: [null, null, null], last: 0, muted: false, bgm: 1, sfx: 1, move: 0, swipe: 1, vib: true };
       if (this.ok) {
         let old = null;
         try { old = localStorage.getItem(SAVE.oldKey); } catch (e) { old = null; }

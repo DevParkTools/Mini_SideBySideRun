@@ -95,20 +95,48 @@ window.addEventListener('keyup', (e) => {
 
 window.addEventListener('pointerdown', () => Snd.unlock(), { capture: true });
 
+const drags = new Map();
+function viewAt(x, y) {
+  for (let i = 0; i < nViews; i++) {
+    const v = vp[i];
+    if (x >= v.x && x < v.x + v.w && y >= v.y && y < v.y + v.h) return i;
+  }
+  return -1;
+}
+function tapAct(i, x) {
+  const f = (x - vp[i].x) / vp[i].w;
+  act(sel.mode === MODE_2P ? i : 0, f < CONFIG.touch.left ? 0 : f > CONFIG.touch.right ? 1 : 2);
+}
 canvas.addEventListener('pointerdown', (e) => {
   e.preventDefault();
   if (screen !== 'play') return;
-  const x = e.offsetX, y = e.offsetY;
-  for (let i = 0; i < nViews; i++) {
-    const v = vp[i];
-    if (x >= v.x && x < v.x + v.w && y >= v.y && y < v.y + v.h) {
-      const f = (x - v.x) / v.w;
-      const a = f < CONFIG.touch.left ? 0 : f > CONFIG.touch.right ? 1 : 2;
-      act(sel.mode === MODE_2P ? i : 0, a);
-      return;
-    }
+  const i = viewAt(e.offsetX, e.offsetY);
+  if (i < 0) return;
+  if (root.move === 1 || e.pointerType === 'mouse') {
+    tapAct(i, e.offsetX);
+    return;
   }
+  drags.set(e.pointerId, { i, x: e.clientX, y: e.clientY, tap: e.offsetX, used: false });
 }, { passive: false });
+canvas.addEventListener('pointermove', (e) => {
+  const d = drags.get(e.pointerId);
+  if (!d) return;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y, ax = Math.abs(dx), ay = Math.abs(dy);
+  if (Math.max(ax, ay) < (d.used ? 46 : 22) / root.swipe) return;
+  d.x = e.clientX;
+  d.y = e.clientY;
+  d.used = true;
+  const p = sel.mode === MODE_2P ? d.i : 0;
+  if (ax > ay) act(p, dx < 0 ? 0 : 1);
+  else if (dy < 0) act(p, 2);
+});
+canvas.addEventListener('pointerup', (e) => {
+  const d = drags.get(e.pointerId);
+  if (!d) return;
+  drags.delete(e.pointerId);
+  if (!d.used) tapAct(d.i, d.tap);
+});
+canvas.addEventListener('pointercancel', (e) => drags.delete(e.pointerId));
 
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());

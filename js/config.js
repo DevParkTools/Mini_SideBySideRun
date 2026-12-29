@@ -5,7 +5,7 @@ const CONFIG = {
   sim: { step: 1 / 60, maxFrameDt: 0.1, maxSteps: 5 },
   render: {
     prMax: 2, prMin: 0.5, prStep: 0.15, lowFps: 38, highFps: 57, sampleFrames: 40, warmup: 1.5,
-    downCooldown: 2.5, upHold: 20, upFailWindow: 15, divider: 3, near: 0.1, far: 260,
+    downCooldown: 2.5, upHold: 20, upFailWindow: 15, divider: 3, mainShare: 0.62, near: 0.1, far: 260,
     fogNear: 70, fogFar: 210, hudEvery: 4, hudScaleMin: 3.2
   },
   track: {

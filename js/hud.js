@@ -36,11 +36,11 @@ function callout(i, text) {
 
 const vp = [{ x: 0, y: 0, w: 1, h: 1 }, { x: 0, y: 0, w: 1, h: 1 }];
 let W = 1, H = 1;
-let pixelRatio = Math.min(window.devicePixelRatio || 1, RC.prMax);
-let prCeil = pixelRatio;
+let pixelRatio = 1;
 let needsLayout = true;
 
 function applyPixelRatio() {
+  pixelRatio = DPQuality.ratio;
   renderer.setPixelRatio(pixelRatio);
   renderer.setSize(W, H, false);
 }
@@ -52,11 +52,12 @@ function layout() {
   H = h;
   rootStyle.setProperty('--u', Math.max(Math.min(w, h) / 100, RC.hudScaleMin) + 'px');
   const gap = nViews === 2 ? RC.divider : 0;
+  const share = sel.mode === MODE_2P ? 0.5 : RC.mainShare;
   if (nViews === 1) {
     vp[0].x = 0; vp[0].y = 0; vp[0].w = w; vp[0].h = h;
     dividerEl.style.display = 'none';
   } else if (h > w) {
-    const hh = Math.floor((h - gap) / 2);
+    const hh = Math.floor((h - gap) * share);
     vp[0].x = 0; vp[0].y = 0; vp[0].w = w; vp[0].h = hh;
     vp[1].x = 0; vp[1].y = hh + gap; vp[1].w = w; vp[1].h = h - hh - gap;
     dividerEl.style.display = 'block';
@@ -65,7 +66,7 @@ function layout() {
     dividerEl.style.width = w + 'px';
     dividerEl.style.height = gap + 'px';
   } else {
-    const ww = Math.floor((w - gap) / 2);
+    const ww = Math.floor((w - gap) * share);
     vp[0].x = 0; vp[0].y = 0; vp[0].w = ww; vp[0].h = h;
     vp[1].x = ww + gap; vp[1].y = 0; vp[1].w = w - ww - gap; vp[1].h = h;
     dividerEl.style.display = 'block';
@@ -95,5 +96,4 @@ function layout() {
     camApplied[i] = 0;
   }
   applyPixelRatio();
-  perfReset();
 }

@@ -31,7 +31,7 @@ try {
 }
 let lastRun = null;
 function buzz(ms) {
-  if (navigator.vibrate) {
+  if (root.vib && navigator.vibrate) {
     try { navigator.vibrate(ms); } catch (e) { }
   }
 }

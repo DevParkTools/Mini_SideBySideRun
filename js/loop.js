@@ -36,47 +36,6 @@ function updateHud() {
   }
 }
 
-let fpsAcc = 0, fpsN = 0, perfWarm = RC.warmup, perfCool = 0, highHold = 0, lastUpAt = -999, perfClock = 0;
-
-function perfReset() {
-  fpsAcc = 0;
-  fpsN = 0;
-  perfWarm = RC.warmup;
-}
-
-function perfSample(dt) {
-  perfClock += dt;
-  if (perfWarm > 0) {
-    perfWarm -= dt;
-    return;
-  }
-  if (perfCool > 0) perfCool -= dt;
-  fpsAcc += dt;
-  fpsN++;
-  if (fpsN < RC.sampleFrames) return;
-  const avg = fpsAcc / fpsN;
-  const span = fpsAcc;
-  fpsAcc = 0;
-  fpsN = 0;
-  if (avg > 1 / RC.lowFps && pixelRatio > RC.prMin && perfCool <= 0) {
-    if (perfClock - lastUpAt < RC.upFailWindow) prCeil = Math.max(RC.prMin, pixelRatio - RC.prStep);
-    pixelRatio = Math.max(RC.prMin, pixelRatio - RC.prStep);
-    perfCool = RC.downCooldown;
-    highHold = 0;
-    applyPixelRatio();
-  } else if (avg < 1 / RC.highFps && pixelRatio < prCeil - 0.001) {
-    highHold += span;
-    if (highHold > RC.upHold) {
-      highHold = 0;
-      lastUpAt = perfClock;
-      pixelRatio = Math.min(prCeil, pixelRatio + RC.prStep);
-      applyPixelRatio();
-    }
-  } else {
-    highHold = 0;
-  }
-}
-
 function render(alpha, dt) {
   animT += dt;
   cine = !!CINE[screen];
@@ -103,6 +62,8 @@ function render(alpha, dt) {
   }
 }
 
+let drawn = 0;
+
 function frame(now) {
   rafId = requestAnimationFrame(frame);
   try {
@@ -125,8 +86,10 @@ function frame(now) {
       }
       if (steps === CONFIG.sim.maxSteps) acc = 0;
     }
-    render(screen === 'play' ? acc / STEP : 1, dt);
-    perfSample(dt);
+    if (screen !== 'title' || drawn < 4) {
+      drawn++;
+      render(screen === 'play' ? acc / STEP : 1, dt);
+    }
   } catch (err) {
     showError(err);
   }

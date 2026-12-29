@@ -21,7 +21,7 @@ function mulberry32(a) {
   };
 }
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setClearColor(0x070a1c, 1);
 renderer.setScissorTest(true);
 
