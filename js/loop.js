@@ -17,12 +17,6 @@ function updateHud() {
       h.cn = ck;
       h.coin.innerHTML = (r.coins > 0 ? ic('coin') + r.coins : '') + (r.combo >= 3 ? '<span class="cb">' + ic('flame') + r.combo + '</span>' : '');
     }
-    const bk = clamp((r.speed - P.speed * 1.08) / (P.speed * 0.3), 0, 1);
-    const slv = Math.round(bk * 10);
-    if (slv !== h.slv) {
-      h.slv = slv;
-      h.sl.style.opacity = slv / 14;
-    }
     if (nViews === 2) {
       const rank = racers[1 - i].d > r.d ? 1 : 0;
       if (rank !== h.rank) {
@@ -60,7 +54,6 @@ function render(alpha, dt) {
     renderer.setViewport(v.x, y, v.w, v.h);
     renderer.setScissor(v.x, y, v.w, v.h);
     renderer.render(scene, cams[i]);
-    Look.post(i, v.x, y, v.w, v.h);
   }
 }
 

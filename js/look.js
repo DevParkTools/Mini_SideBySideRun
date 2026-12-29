@@ -1,7 +1,6 @@
 'use strict';
 const Look = (() => {
   const skyFx = GFX.sky(renderer, scene);
-  const blur = GFX.radial(renderer);
   const flare = GFX.flare(scene, skyFx.dir, 0xffe2a8, 0.32);
   const SKY = [
     { sun: [0.34, 0.34, -1], sunColor: '#ffe2a0', cover: 0.52 },
@@ -67,7 +66,7 @@ const Look = (() => {
       const lv = GFX.level();
       turn += dt * 0.0008;
       skyFx.turn(turn);
-      if (liq) liq.uniforms.uT.value += dt * 1.6;
+      if (liq) liq.uniforms.uT.value += dt * 0.7;
       flare.mesh.visible = lv < 2;
       const n = Math.max(0, Math.floor(Math.min(racers[0].d, nViews === 2 ? racers[1].d : 1e9) / TL));
       if (hills.visible && n !== baseTile) tiles(n);
@@ -82,12 +81,6 @@ const Look = (() => {
           b.stop();
         }
       }
-    },
-    post(i, x, y, w, h) {
-      const r = racers[i];
-      if (i > 0 && IS_TOUCH || cine || !(r.boostT > 0)) return;
-      const pr = renderer.getPixelRatio();
-      blur.draw(i, x * pr, y * pr, w * pr, h * pr, Math.min(1, r.boostT * 2) * 0.4, 0.5, 0.55);
     }
   };
 })();

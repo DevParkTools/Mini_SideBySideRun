@@ -6,7 +6,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b160d;col
 #hudRoot{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
 #hudRoot.on{visibility:visible}
 .hud{position:absolute;display:flex;flex-direction:column;overflow:hidden;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.sl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 58%,rgba(235,250,255,0) 0deg 4deg,rgba(235,250,255,.95) 4.4deg 5deg);-webkit-mask-image:radial-gradient(ellipse at 50% 58%,transparent 36%,#000 88%);mask-image:radial-gradient(ellipse at 50% 58%,transparent 36%,#000 88%)}
 .hrow{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*3.4)}
 .hpos{padding:.1em .6em;border-radius:99px;background:rgba(0,0,0,.4)}
 .hbar{position:relative;height:calc(var(--u)*1.1);margin-top:calc(var(--u)*.8);border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden}

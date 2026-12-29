@@ -3,7 +3,7 @@ const huds = [];
 function createHud(i) {
   const el = document.createElement('div');
   el.className = 'hud';
-  el.innerHTML = '<div class="sl"></div><div class="hrow"><span class="hname"></span><span class="hpos"></span></div><div class="hbar"><i></i></div><div class="hbot"><span class="hspeed"></span><span class="hcoin"></span></div><div class="zones"><i>' + ic('left') + '이동</i><i>' + ic('up') + '점프</i><i>' + ic('right') + '이동</i></div><div class="callout"></div>';
+  el.innerHTML = '<div class="hrow"><span class="hname"></span><span class="hpos"></span></div><div class="hbar"><i></i></div><div class="hbot"><span class="hspeed"></span><span class="hcoin"></span></div><div class="zones"><i>' + ic('left') + '이동</i><i>' + ic('up') + '점프</i><i>' + ic('right') + '이동</i></div><div class="callout"></div>';
   let rw = null;
   if (i === 0) {
     rw = document.createElement('button');
@@ -14,9 +14,9 @@ function createHud(i) {
   }
   hudRoot.appendChild(el);
   return {
-    root: el, name: el.querySelector('.hname'), pos: el.querySelector('.hpos'), sl: el.querySelector('.sl'),
+    root: el, name: el.querySelector('.hname'), pos: el.querySelector('.hpos'),
     fill: el.querySelector('i'), speed: el.querySelector('.hspeed'), coin: el.querySelector('.hcoin'),
-    callout: el.querySelector('.callout'), zones: el.querySelector('.zones'), rw, kmh: -1, pct: -1, rank: -1, cn: -1, slv: -1
+    callout: el.querySelector('.callout'), zones: el.querySelector('.zones'), rw, kmh: -1, pct: -1, rank: -1, cn: -1
   };
 }
 huds.push(createHud(0), createHud(1));

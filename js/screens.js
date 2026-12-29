@@ -107,7 +107,6 @@ function startRace() {
     huds[i].pct = -1;
     huds[i].rank = -1;
     huds[i].cn = -1;
-    huds[i].slv = -1;
     huds[i].callout.classList.remove('pop');
   }
   huds[0].rw.classList.remove('on');

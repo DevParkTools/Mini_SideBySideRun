@@ -23,7 +23,7 @@ const CONFIG = {
     graceSec: 1.2, jumpBuffer: 0.14, hitX: 0.95, fallRate: 12, runoutMul: 0.55,
     cadence: 0.75, swing: 0.95, ptrMargin: 1.6
   },
-  camera: { fovBase: 62, fovBoost: 20, minHFov: 78, back: 6.5, height: 3.5, look: 11, lateral: 0.55, fovRate: 6 },
+  camera: { fovBase: 62, fovBoost: 5, minHFov: 78, back: 6.5, height: 3.5, look: 11, lateral: 0.55, fovRate: 6 },
   ai: {
     levels: [
       { name: '쉬움', speedMul: 0.93, look: 14, mistake: 0.24, decision: 0.35, blind: 0.6, jumpLead: 0.3, rubber: true },
@@ -42,7 +42,7 @@ const CONFIG = {
   unlock: { courses: [0, 1, 3, 5, 8, 11, 14, 16, 18, 0] },
   ad: { seconds: 5, rewindSec: 5, maxPerRace: 2, offerSec: 4, shield: 1.5, fleeRange: 0.8 },
   fx: {
-    particles: 240, shake: 0.32, shakeDecay: 4, slowScale: 0.35, slowDist: 12, slowGap: 2.5, slowRate: 0.15,
+    particles: 240, shake: 0.1, shakeDecay: 4, slowScale: 0.35, slowDist: 12, slowGap: 2.5, slowRate: 0.15,
     menuSpeed: 10, menuWrap: 80, intro: 2.2, toast: 2200
   },
   ghost: { rate: 20, max: 3600 },
