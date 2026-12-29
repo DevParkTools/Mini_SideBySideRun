@@ -44,6 +44,7 @@ function render(alpha, dt) {
   const fake = inRace ? 0 : 8;
   for (let i = 0; i < nViews; i++) updateRacerView(i, alpha, dt, fake);
   updateGhostView();
+  Look.step(dt);
   updateParticles(dt);
   if (inRace && ++hudTick >= RC.hudEvery) {
     hudTick = 0;
@@ -59,6 +60,7 @@ function render(alpha, dt) {
     renderer.setViewport(v.x, y, v.w, v.h);
     renderer.setScissor(v.x, y, v.w, v.h);
     renderer.render(scene, cams[i]);
+    Look.post(i, v.x, y, v.w, v.h);
   }
 }
 

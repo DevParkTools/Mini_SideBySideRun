@@ -197,6 +197,7 @@ function buildCourse(ci) {
   const c = CO[ci];
   L = c.len;
   applyTheme(c);
+  Look.course(ci, c);
   generateItems(c);
   placeItems();
   placeScenery(c);
